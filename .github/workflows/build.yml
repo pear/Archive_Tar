@@ -29,14 +29,12 @@ jobs:
         with:
           dependency-versions: ${{ matrix.dependencies }}
 
-      - name: Install PEAR
+      - name: Install
         run: |
           sudo apt-get --fix-broken install
-          sudo apt-get install php-pear
-          pear list
+          composer --version
+          composer install
 
       - name: Run tests
         run: |
-          sudo pear install -f package.xml
-          pear version
-          pear run-tests -qr tests/ || { cat run-tests.log; for i in `find tests/ -name '*.out'`; do echo "$i"; cat "$i"; done; exit 1; }
+          ./vendor/bin/phpunit tests/
